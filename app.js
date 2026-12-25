@@ -136,7 +136,9 @@ function updateTimer() {
 
 function renderQuestion() {
   const q = questions[currentIndex];
-  els.categoryLabel.textContent = `Розділ ${getCategoryIndex()}`;
+  els.categoryLabel.textContent = reviewing
+    ? "Перегляд відповідей"
+    : `Розділ ${getCategoryIndex()}`;
   els.categoryTitle.textContent = q.category;
   els.progressNumber.textContent = currentIndex + 1;
   els.totalNumber.textContent = questions.length;
@@ -163,8 +165,11 @@ function renderQuestion() {
     if (reviewing) {
       if (index === q.answer) button.classList.add("correct");
     }
+    if (answers[currentIndex] !== null || reviewing) {
+      button.disabled = true;
+    }
     button.addEventListener("click", () => {
-      if (reviewing) return;
+      if (reviewing || answers[currentIndex] !== null) return;
       answers[currentIndex] = index;
       renderQuestion();
     });
@@ -173,8 +178,13 @@ function renderQuestion() {
 
   els.prevButton.disabled = currentIndex === 0;
   els.prevButton.style.opacity = currentIndex === 0 ? ".45" : "1";
-  els.nextButton.style.display = currentIndex === questions.length - 1 ? "none" : "block";
-  els.finishButton.style.display = currentIndex === questions.length - 1 ? "block" : "none";
+  if (reviewing) {
+    els.nextButton.style.display = currentIndex === questions.length - 1 ? "none" : "block";
+    els.finishButton.style.display = currentIndex === questions.length - 1 ? "block" : "none";
+  } else {
+    els.nextButton.style.display = currentIndex === questions.length - 1 ? "none" : "block";
+    els.finishButton.style.display = currentIndex === questions.length - 1 ? "block" : "none";
+  }
   renderNav();
 }
 

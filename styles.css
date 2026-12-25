@@ -337,6 +337,10 @@ button { cursor: pointer; }
   font-weight: 650;
 }
 .answer-option:hover { border-color: var(--text); }
+.answer-option:disabled { cursor: default; }
+.answer-option:disabled:hover { border-color: var(--line); }
+.answer-option.correct:disabled:hover { border-color: var(--correct); }
+.answer-option.wrong:disabled:hover { border-color: var(--wrong); }
 .answer-option.selected { border: 2px solid var(--text); padding: 11px 15px; }
 .answer-option.correct { border-color: var(--correct); background: rgba(22,130,93,.08); }
 .answer-option.wrong { border-color: var(--wrong); background: rgba(200,61,74,.08); }
