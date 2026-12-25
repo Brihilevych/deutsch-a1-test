@@ -211,6 +211,189 @@ const a1GrammarSections = [
     rule:"Присвійний займенник узгоджується з власником за особою; у реченні змінюється за рід і відмінок іменника.",
     table:[["Власник","Pronomen","Приклад"],["ich","mein/meine","mein Bruder; meine Schwester"],["du","dein/deine","dein Auto"],["er","sein/seine","sein Haus"],["sie","ihr/ihre","ihr Kind"],["wir","unser/unsere","unsere Familie"]],
     examples:["Das ist mein Buch.","Peter sucht seinen Schlüssel."]
+  },
+  {
+    title:"Теперішній час",
+    rule:"У Präsens дієслово змінюється за особою. Ich/du/er/sie/es мають найчастіші типи закінчень.",
+    table:[["Особа","machen","kommen"],["ich","mache","komme"],["du","machst","kommst"],["er/sie/es","macht","kommt"],["wir","machen","kommen"],["ihr","macht","kommt"],["sie/Sie","machen/kommen","kommen"]],
+    examples:["Ich lerne Deutsch.","Du kommst heute.","Wir wohnen in Wien."]
+  },
+  {
+    title:"Неправильні дієслова",
+    rule:"У du/er/sie/es коренева голосна може змінюватися, а особові закінчення зберігаються.",
+    table:[["Дієслово","ich","du","er/sie/es"],["sehen","sehe","siehst","sieht"],["lesen","lese","liest","liest"],["fahren","fahre","fährst","fährt"],["essen","esse","isst","isst"],["nehmen","nehme","nimmst","nimmt"]],
+    examples:["Er fährt mit dem Bus.","Sie liest ein Buch.","Wir essen zusammen."]
+  },
+  {
+    title:"Дієслова з -ieren",
+    rule:"Дієслова на -ieren утворюють Perfekt без ge-. У теперішньому часі відмінюються за звичайною схемою.",
+    table:[["Форма","Приклад"],["studieren","Ich studiere Deutsch."],["telefonieren","Er telefoniert. / Ich habe telefoniert."],["reparieren","Wir haben das Fahrrad repariert."]],
+    examples:["Ich habe heute studiert.","Sie telefoniert mit ihrer Mutter."]
+  },
+  {
+    title:"Питальні речення",
+    rule:"Без питального слова присудок стоїть першим. З питальним словом W-Wort — перше, присудок — друге.",
+    table:[["Тип","Структура","Приклад"],["Ja/Nein","Verb — Subjekt","Wohnst du in Wien?"],["W-Frage","W-Wort — Verb — Subjekt","Wo wohnst du?"],["Відповідь","Повне речення","Ja, ich wohne hier."]],
+    examples:["Wie heißt du?","Kommst du heute?","Was machst du?"]
+  },
+  {
+    title:"Наказовий спосіб",
+    rule:"Для du найчастіше основа без -st; для ihr — основа з -t; для ввічливого Sie — інфінітив перед Sie.",
+    table:[["Форма","Приклад"],["du","Komm! / Lies!"],["ihr","Kommt! / Lest!"],["Sie","Kommen Sie! / Lesen Sie!"]],
+    examples:["Bitte öffne das Fenster.","Fahren Sie bitte geradeaus.","Ruft mich morgen an."]
+  },
+  {
+    title:"Множина іменників",
+    rule:"Множина A1 не має єдиного універсального правила, тому вчіть артикль і форму множини разом.",
+    table:[["Тип","Зразок","Приклад"],["-e","der Tag → die Tage","die Tage"],["-er","das Kind → die Kinder","die Kinder"],["-n/-en","die Frau → die Frauen","die Frauen"],["без змін","das Fenster → die Fenster","die Fenster"],["Umlaute","der Mann → die Männer","die Männer"]],
+    examples:["Das Kind — die Kinder.","Die Wohnung — die Wohnungen.","Der Tisch — die Tische."]
+  },
+  {
+    title:"Числа, час і дата",
+    rule:"Години вчіть із Uhr і um. Дати відповідають am + порядковому числу.",
+    table:[["Тема","Форма","Приклад"],["Час","um + годину","Um 8 Uhr."],["Дата","am + порядкове число","Am 5. Mai."],["Період","von … bis …","von 9 bis 17 Uhr"],["Кількість","числівник + іменник","drei Tage"]],
+    examples:["Heute ist der 25. Dezember.","Ich bin um halb acht wach."]
+  },
+  {
+    title:"Ступені порівняння",
+    rule:"Вищий ступінь утворюють через -er, найвищий — am ...-sten. Порівняння двох об’єктів уживають з als.",
+    table:[["Ступінь","Приклад"],["Positiv","groß"],["Komparativ","größer"],["Superlativ","am größten"],["Порівняння","Heute ist es wärmer als gestern"]],
+    examples:["Berlin ist größer als Wien.","Das ist das schönste Haus."]
+  },
+  {
+    title:"Місце і напрямок",
+    rule:"Wo? означає місцезнаходження; Wohin? — напрямок або переміщення.",
+    table:[["Питання","Відмінок","Приклад"],["Wo?","Dativ","Das Buch liegt auf dem Tisch."],["Wohin?","Akkusativ","Ich lege das Buch auf den Tisch."],["zu Hause","статичне місце","Ich bin zu Hause"]],
+    examples:["Ich gehe in die Schule.","Ich bin in der Schule."]
+  },
+  {
+    title:"Прийменники часу",
+    rule:"Am уживають із днем, im — із місяцем/порою року, um — із точним часом.",
+    table:[["Прийменник","Вживання","Приклад"],["am","день","am Montag"],["im","місяць/пора року","im Dezember"],["um","час","um 8 Uhr"],["von … bis","період","von Montag bis Freitag"]],
+    examples:["Am Samstag gehe ich ins Kino.","Ich habe im Sommer Urlaub."]
+  },
+  {
+    title:"Рефлексивні займенники",
+    rule:"Рефлексивні займенники вказують на діяча самого себе.",
+    table:[["Особа","Akkusativ","Dativ"],["ich","mich","mir"],["du","dich","dir"],["er/sie/es","sich","sich"],["wir","uns","uns"],["ihr","euch","euch"],["sie/Sie","sich","sich"]],
+    examples:["Ich freue mich.","Ich wasche mir die Hände."]
+  },
+  {
+    title:"Іменник і артикль",
+    rule:"Означений артикль уживають для відомого предмета, неозначений — для нового або одного предмета.",
+    table:[["Форма","Maskulin","Feminin","Neutrum"],["означений","der","die","das"],["неозначений","ein","eine","ein"],["заперечення","kein","keine","kein"]],
+    examples:["Das ist ein Haus.","Das Haus ist groß.","Ich habe kein Geld."]
+  },
+  {
+    title:"zu + Infinitiv",
+    rule:"Після багатьох дієслів можна вживати zu + Infinitiv. У роздільних дієсловах zu стоїть всередині слова.",
+    table:[["Конструкція","Приклад"],["Ich habe vor,","Ich habe vor, Deutsch zu lernen."],["Es ist wichtig,","Es ist wichtig, jeden Tag zu üben."],["роздільне","Ich beginne anzufangen."]],
+    examples:["Ich möchte mit dem Lernen anfangen.","Ich bin froh, dich zu sehen."]
+  }
+];
+
+const a2GrammarSections = [
+  {
+    title:"Родовий відмінок",
+    rule:"Genitiv виражає належність або уживається після окремих прийменників.",
+    table:[["Рід","Означений артикль","Неозначений артикль"],["Maskulin","des …-s","eines …-s"],["Neutrum","des …-s","eines …-s"],["Feminin","der","einer"],["Plural","der","—"]],
+    examples:["Das ist das Auto meines Bruders.","Wegen des Wetters bleiben wir zu Hause."]
+  },
+  {
+    title:"Сильне відмінювання прикметників",
+    rule:"Після нульового артикля прикметник сам показує рід, число і відмінок.",
+    table:[["Відмінок","Maskulin","Feminin","Neutrum"],["Nominativ","alter Wein","kalte Milch","frisches Wasser"],["Akkusativ","alten Wein","kalte Milch","frisches Wasser"],["Dativ","altem Wein","kalter Milch","frischem Wasser"]],
+    examples:["Mit gutem Essen.","Für kleine Kinder."]
+  },
+  {
+    title:"Слабке відмінювання прикметників",
+    rule:"Після der/die/das прикметник переважно отримує слабкі закінчення.",
+    table:[["Відмінок","Maskulin","Feminin","Neutrum","Plural"],["Nominativ","der alte Mann","die neue Frau","das kleine Kind","die guten Bücher"],["Akkusativ","den alten Mann","die neue Frau","das kleine Kind","die guten Bücher"],["Dativ","dem alten Mann","der neuen Frau","dem kleinen Kind","den guten Büchern"]],
+    examples:["Der alte Mann wartet.","Ich sehe die neue Lehrerin."]
+  },
+  {
+    title:"Змішане відмінювання прикметників",
+    rule:"Після ein/eine/ein або kein/keine/kein прикметник показує відмінок там, де артикль має слабке закінчення.",
+    table:[["Відмінок","Maskulin","Feminin","Neutrum"],["Nominativ","ein guter Mann","eine gute Frau","ein gutes Kind"],["Akkusativ","einen guten Mann","eine gute Frau","ein gutes Kind"],["Dativ","einem guten Mann","einer guten Frau","einem guten Kind"]],
+    examples:["Ich habe einen schönen Platz.","Mit einer guten Freundin."]
+  },
+  {
+    title:"Wechselpräpositionen",
+    rule:"Wo? вимагає Dativ, Wohin? — Akkusativ.",
+    table:[["Прийменник","Wo? Dativ","Wohin? Akkusativ"],["in","im Zimmer","ins Zimmer"],["an","am Tisch","ans Fenster"],["auf","auf dem Tisch","auf den Tisch"],["unter","unter dem Tisch","unter den Tisch"]],
+    examples:["Die Vase steht auf dem Tisch.","Ich stelle die Vase auf den Tisch."]
+  },
+  {
+    title:"weil і da",
+    rule:"weil вводить причину з присудком у кінці. da уживають для відомої або очевидної причини.",
+    table:[["Конструкція","Структура","Приклад"],["Hauptsatz + weil","присудок у кінці","Ich bleibe, weil es regnet."],["Weil-Satz zuerst","присудок у кінці","Weil es regnet, bleibe ich."],["da","Причина відома","Da es spät ist, fahren wir."]],
+    examples:["Ich lerne, weil ich die Prüfung bestehen möchte.","Da du müde bist, ruh dich aus."]
+  },
+  {
+    title:"Konjunktiv II",
+    rule:"würde + Infinitiv виражає умову, ввічливу пропозицію або нереальну ситуацію.",
+    table:[["Форма","Приклад"],["würde","Ich würde gern reisen."],["hätte","Ich hätte gern Zeit."],["wäre","Ich wäre froh."],["könnte","Ich könnte helfen"]],
+    examples:["Wenn ich mehr Zeit hätte, würde ich reisen.","Hätten Sie einen Moment?"]
+  },
+  {
+    title:"Plusquamperfekt",
+    rule:"Plusquamperfekt описує минулу дію, що відбулася раніше за іншу минулу дію.",
+    table:[["Допоміжне","Приклад"],["haben","Nachdem ich gegessen hatte, ging ich."],["sein","Der Zug war abgefahren, bevor wir kamen."]],
+    examples:["Sie hatte das Buch gelesen.","Wir waren schon angekommen."]
+  },
+  {
+    title:"Пасив Präsens/Präteritum/Perfekt",
+    rule:"У пасиві міняється роль підмета: werden + Partizip II.",
+    table:[["Час","Конструкція","Приклад"],["Präsens","wird + PII","Der Brief wird geschrieben."],["Präteritum","wurde + PII","Der Brief wurde geschrieben."],["Perfekt","ist ... worden","Der Brief ist geschrieben worden."]],
+    examples:["Das Haus wird renoviert.","Der Fehler wurde korrigiert."]
+  },
+  {
+    title:"Відносні речення",
+    rule:"Відносне займенник узгоджується з іменником за родом і числом та змінюється за відмінком.",
+    table:[["Функція","Займенник","Приклад"],["Nominativ","der/die/das/die","Der Mann, der dort steht."],["Akkusativ","den/die/das/die","Das Buch, das ich lese."],["Dativ","dem/der/dem/denen","Die Frau, der ich helfe."]],
+    examples:["Das Hotel, das wir gebucht haben.","Der Student, dessen Arbeit gut ist."]
+  },
+  {
+    title:"Пасив із модальними дієсловами",
+    rule:"У модальному пасиві вживають werden + Partizip II + модальний інфінітив у кінці.",
+    table:[["Активний пасив","Модальний пасив"],["Das Formular wird bearbeitet.","Das Formular muss bearbeitet werden."],["Die Aufgabe wird kontrolliert.","Die Aufgabe kann kontrolliert werden."]],
+    examples:["Das Fenster soll geöffnet werden.","Die Rechnung kann heute bezahlt werden."]
+  },
+  {
+    title:"Інфінітивні конструкції",
+    rule:"um … zu виражає мету, ohne … zu — відсутність дії, statt … zu — заміну.",
+    table:[["Конструкція","Значення","Приклад"],["um … zu","мета","Ich lerne, um besser zu sprechen."],["ohne … zu","без дії","Er ging, ohne etwas zu sagen."],["statt … zu","замість","Sie fährt, statt zu laufen."]],
+    examples:["Er fährt früher los, um den Zug zu erreichen.","Sie ging weg, ohne sich zu verabschieden."]
+  },
+  {
+    title:"Дієслова з прийменниками",
+    rule:"Деякі дієслова й прикметники вимагають певного прийменника. Його відмінок учіть разом із словом.",
+    table:[["Дієслово","Прийменник","Приклад"],["warten auf","Akkusativ","Ich warte auf dich."],["sich interessieren für","Akkusativ","Sie interessiert sich für Kunst."],["denken an","Akkusativ","Ich denke an dich."],["sprechen über","Akkusativ","Wir sprechen über das Problem."]],
+    examples:["Ich freue mich auf das Wochenende.","Sie träumt von einer Reise."]
+  },
+  {
+    title:"Da-/wo-прийменникові займенники",
+    rule:"Для речей або абстрактних понять уживають da-/wo- + прийменник замість повторення речової конструкції.",
+    table:[["Форма","Приклад"],["worauf","Worauf wartest du?"],["darauf","Ich warte darauf."],["womit","Womit fährt er?"],["damit","Er fährt damit."]],
+    examples:["Ich interessiere mich dafür.","Woran denkst du?"]
+  },
+  {
+    title:"Непряма мова",
+    rule:"У непрямій мові Konjunktiv I уживають для нейтрального відтворення чиєїсь фрази.",
+    table:[["Пряма мова","Непряма мова"],["Ich komme.","Er sagt, er komme."],["Wir haben Zeit.","Sie sagt, sie hätten Zeit."],["Ich werde helfen.","Er meint, er werde helfen."]],
+    examples:["Sie sagt, sie habe keine Zeit.","Der Arzt erklärt, der Patient müsse Ruhe haben."]
+  },
+  {
+    title:"Підрядні сполучники",
+    rule:"obwohl, während, als, damit змінюють зв’язок речень. У підрядному присудок стоїть наприкінці.",
+    table:[["Сполучник","Значення","Порядок"],["obwohl","хоча","присудок у кінці"],["während","поки","присудок у кінці"],["als","коли в минулому","присудок у кінці"],["damit","щоб","присудок у кінці"]],
+    examples:["Obwohl es regnet, gehen wir.","Ich lerne, damit ich bestehe."]
+  },
+  {
+    title:"Іменникові похідні",
+    rule:"Дієслова й прикметники можуть переходити в іменникові конструкції; артикль визначає відмінок.",
+    table:[["Дієслово","Іменник","Приклад"],["reisen","die Reise","Die Reise war lang."],["wohnen","die Wohnung","Die Wohnung ist klein."],["arbeiten","die Arbeit","Die Arbeit macht Spaß."]],
+    examples:["Ich bereite mich auf die Prüfung vor.","Nach der Arbeit gehen wir essen."]
   }
 ];
 
@@ -240,7 +423,8 @@ const els = {
   finishButton: document.getElementById("finishButton"),
   retryButton: document.getElementById("retryButton"),
   reviewButton: document.getElementById("reviewButton"),
-  grammarButton: document.getElementById("grammarButton"),
+  grammarA1Button: document.getElementById("grammarA1Button"),
+  grammarA2Button: document.getElementById("grammarA2Button"),
   grammarBackButton: document.getElementById("grammarBackButton"),
   grammarList: document.getElementById("grammarList"),
   toast: document.getElementById("toast")
@@ -252,8 +436,13 @@ function showScreen(screen) {
   window.scrollTo({top:0, behavior:"smooth"});
 }
 
-function renderGrammar() {
-  els.grammarList.innerHTML = a1GrammarSections.map(section => {
+function renderGrammar(level) {
+  const sections = level === "A2" ? a2GrammarSections : a1GrammarSections;
+  document.getElementById("grammarEyebrow").textContent = level === "A2"
+    ? "Повний довідник рівня A2"
+    : "Повний довідник рівня A1";
+  document.getElementById("grammarTitle").textContent = `Граматика ${level}`;
+  els.grammarList.innerHTML = sections.map(section => {
     const table = section.table
       ? `<div class="grammar-table-wrap"><table class="grammar-table">${section.table.map((row, rowIndex) =>
           `<tr>${row.map(cell => rowIndex === 0 ? `<th>${cell}</th>` : `<td>${cell}</td>`).join("")}</tr>`
@@ -592,8 +781,13 @@ els.reviewButton.addEventListener("click", () => {
   renderQuestion();
 });
 
-els.grammarButton.addEventListener("click", () => {
-  renderGrammar();
+els.grammarA1Button.addEventListener("click", () => {
+  renderGrammar("A1");
+  showScreen(els.grammarScreen);
+});
+
+els.grammarA2Button.addEventListener("click", () => {
+  renderGrammar("A2");
   showScreen(els.grammarScreen);
 });
 

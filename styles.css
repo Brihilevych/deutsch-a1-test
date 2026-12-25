@@ -489,6 +489,36 @@ button { cursor: pointer; }
 .result-stats span { color:var(--muted); margin-top:4px; }
 .result-actions { display:flex; justify-content:center; gap:10px; }
 
+.grammar-button {
+  min-height: 52px;
+  border: 0;
+  border-radius: 10px;
+  padding: 0 18px;
+  color: #171a1f;
+  font-weight: 900;
+  background-size: 220% 220%;
+  box-shadow: 0 8px 22px rgba(255, 204, 0, .18);
+  animation: grammarGlow 3.2s ease-in-out infinite;
+}
+.grammar-a1 {
+  background-image: linear-gradient(135deg, #ffcc00, #ff8a00, #ffcc00);
+}
+.grammar-a2 {
+  background-image: linear-gradient(135deg, #48a9ff, #7158e2, #f15bb5);
+  color: #ffffff;
+  box-shadow: 0 8px 22px rgba(113, 88, 226, .24);
+  animation-duration: 2.6s;
+}
+.grammar-button:hover {
+  transform: translateY(-2px) scale(1.015);
+  filter: saturate(1.15);
+}
+@keyframes grammarGlow {
+  0% { background-position: 0% 50%; box-shadow: 0 8px 22px rgba(255, 204, 0, .18); }
+  50% { background-position: 100% 50%; box-shadow: 0 10px 30px rgba(255, 138, 0, .34); }
+  100% { background-position: 0% 50%; box-shadow: 0 8px 22px rgba(255, 204, 0, .18); }
+}
+
 .rule-card {
   margin-top: 18px;
   border: 1px solid var(--line);
