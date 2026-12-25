@@ -157,10 +157,11 @@ function renderQuestion() {
     button.type = "button";
     button.className = "answer-option";
     button.innerHTML = `<span class="option-letter">${String.fromCharCode(65 + index)}</span><span>${option}</span>`;
-    if (answers[currentIndex] === index) button.classList.add("selected");
+    if (answers[currentIndex] === index) {
+      button.classList.add("selected", index === q.answer ? "correct" : "wrong");
+    }
     if (reviewing) {
       if (index === q.answer) button.classList.add("correct");
-      if (answers[currentIndex] === index && index !== q.answer) button.classList.add("wrong");
     }
     button.addEventListener("click", () => {
       if (reviewing) return;
