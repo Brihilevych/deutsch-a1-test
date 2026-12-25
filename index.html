@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111827">
+  <title>Deutsch A1 — загальний тест</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><circle cx=%2232%22 cy=%2232%22 r=%2232%22 fill=%22%23ffcc00%22/><text x=%2232%22 y=%2241%22 text-anchor=%22middle%22 font-size=%2224%22 font-family=%22Arial%22 font-weight=%22700%22 fill=%22%23171a1f%22>DE</text></svg>">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <button class="brand" id="homeButton" type="button" aria-label="На початок">
+        <span class="brand-mark">DE</span>
+        <span>
+          <strong>Deutsch A1</strong>
+          <small>Menschen · Gesamtprüfung</small>
+        </span>
+      </button>
+      <div class="header-actions">
+        <div class="timer" id="timer" aria-live="polite">60:00</div>
+        <button class="icon-button" id="themeButton" type="button" aria-label="Змінити тему">◐</button>
+      </div>
+    </header>
+
+    <section id="startScreen" class="screen active">
+      <div class="hero">
+        <div>
+          <p class="eyebrow">AB NIVEAU A1</p>
+          <h1>Загальний тест з німецької</h1>
+          <p class="hero-copy">Лексика, переклад, минулий час, читання і повна базова граматика у форматі одного екзамена.</p>
+          <button class="primary-button" id="startButton" type="button">Почати тест <span>→</span></button>
+        </div>
+        <div class="hero-card" aria-hidden="true">
+          <span class="flag">DE</span>
+          <div class="hero-lines">
+            <i></i><i></i><i></i>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <article><strong>60</strong><span>запитань</span></article>
+        <article><strong>60</strong><span>хвилин</span></article>
+        <article><strong>5</strong><span>розділів</span></article>
+        <article><strong>A1</strong><span>рівень</span></article>
+      </div>
+
+      <div class="section-list">
+        <article><span>01</span><div><strong>Лексика</strong><small>12 питань</small></div></article>
+        <article><span>02</span><div><strong>Переклад</strong><small>12 питань</small></div></article>
+        <article><span>03</span><div><strong>Минулий час</strong><small>12 питань</small></div></article>
+        <article><span>04</span><div><strong>Lesen</strong><small>8 питань</small></div></article>
+        <article><span>05</span><div><strong>Граматика</strong><small>16 питань</small></div></article>
+      </div>
+    </section>
+
+    <section id="quizScreen" class="screen">
+      <div class="quiz-layout">
+        <aside class="quiz-sidebar">
+          <p id="categoryLabel" class="eyebrow">Розділ</p>
+          <h2 id="categoryTitle">Лексика</h2>
+          <div class="progress-track"><div id="progressBar"></div></div>
+          <p class="progress-text"><strong id="progressNumber">1</strong> / <span id="totalNumber">60</span></p>
+          <div id="navGrid" class="nav-grid"></div>
+        </aside>
+
+        <div class="question-panel">
+          <div class="question-meta">
+            <span id="questionType">Виберіть одну відповість</span>
+            <span id="pointsLabel">1 бал</span>
+          </div>
+          <h2 id="questionText"></h2>
+          <div id="answerArea" class="answer-area"></div>
+          <div class="question-actions">
+            <button class="secondary-button" id="prevButton" type="button">← Назад</button>
+            <button class="primary-button" id="nextButton" type="button">Далі <span>→</span></button>
+            <button class="finish-button" id="finishButton" type="button">Завершити тест</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="resultScreen" class="screen">
+      <div class="result-card">
+        <p class="eyebrow">Результат</p>
+        <div class="score-ring" id="scoreRing">
+          <div><strong id="scoreValue">0%</strong><span id="scoreText">балів</span></div>
+        </div>
+        <h1 id="resultTitle">Gut gemacht!</h1>
+        <p id="resultDescription"></p>
+        <div class="result-stats">
+          <article><strong id="correctCount">0</strong><span>правильно</span></article>
+          <article><strong id="wrongCount">0</strong><span>помилки</span></article>
+          <article><strong id="timeUsed">0 хв</strong><span>час</span></article>
+        </div>
+        <div class="result-actions">
+          <button class="primary-button" id="retryButton" type="button">Пройти ще раз</button>
+          <button class="secondary-button" id="reviewButton" type="button">Переглянути помилки</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
