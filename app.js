@@ -145,10 +145,80 @@ let timerId = null;
 let reviewing = false;
 let activeTest = 1;
 
+const a1GrammarSections = [
+  {
+    title:"Артиклі",
+    rule:"Der Nominativ відповідає на wer/was. Akkusativ уживається для прямого додатка. Dativ — для непрямого додатка.",
+    table:[["Рід","Nominativ","Akkusativ","Dativ"],["Maskulin","der/ein","den/einen","dem/einem"],["Feminin","die/eine","die/eine","der/einer"],["Neutrum","das/ein","das/ein","dem/einem"],["Plural","die","die","den + -n"]],
+    examples:["Ich habe ein Buch.","Ich sehe den Mann.","Ich helfe der Frau."]
+  },
+  {
+    title:"Особові займенники",
+    rule:"Особові займенники змінюються за відмінком і позначають особу.",
+    table:[["Особa","Nominativ","Akkusativ","Dativ"],["ich","ich","mich","mir"],["du","du","dich","dir"],["er/sie/es","er/sie/es","ihn/sie/es","ihm/ihr/ihm"],["wir","wir","uns","uns"],["ihr","ihr","euch","euch"],["sie/Sie","sie/Sie","sie/Sie","ihnen/Ihnen"]],
+    examples:["Ich sehe dich.","Ich helfe ihm.","Sie kommt mit uns."]
+  },
+  {
+    title:"Дієслово sein і haben",
+    rule:"sein позначає стан, існування або рух до місця; haben переважно утворює Perfekt і виражає володіння.",
+    table:[["Особа","sein","haben"],["ich","bin","habe"],["du","bist","hast"],["er/sie/es","ist","hat"],["wir","sind","haben"],["ihr","seid","habt"],["sie/Sie","sind/haben","haben"]],
+    examples:["Ich bin zu Hause.","Ich habe einen Hund.","Wir sind müde."]
+  },
+  {
+    title:"Perfekt",
+    rule:"haben/sein у теперішньому часі стоїть на другому місці, Partizip II — у кінці. sein уживають з рухом і зміною стану.",
+    table:[["Допоміжне","Форма","Приклад"],["haben","ge- + основа + -t","Ich habe gelernt."],["sein","ge- + основа + -en","Ich bin gegangen."],["sein","зміна стану","Sie ist eingeschlafen."]],
+    examples:["Wir haben Pizza gegessen.","Er ist nach Berlin gefahren."]
+  },
+  {
+    title:"Präteritum",
+    rule:"Präteritum уживають переважно для розповіді в минулому. sein має форми war/waren, haben — hatte/hatten.",
+    table:[["Дієслово","ich","wir"],["sein","war","waren"],["haben","hatte","hatten"],["leben","lebte","lebten"],["machen","machte","machten"]],
+    examples:["Gestern war ich müde.","Früher lebten wir in Wien."]
+  },
+  {
+    title:"Модальні дієслова",
+    rule:"Модальне дієслово змінюється за особою і стоїть на другому місці; повнозначне дієслово лишається в інфінітиві в кінці.",
+    table:[["Модальне","Значення","Приклад"],["können","можу","Ich kann schwimmen."],["müssen","мушу","Ich muss gehen."],["wollen","хочу","Ich will lernen."],["dürfen","можна/дозволено","Hier darf man nicht rauchen."],["möchten","хотів би","Ich möchte Tee."]],
+    examples:["Wir müssen heute arbeiten.","Sie kann gut Deutsch sprechen."]
+  },
+  {
+    title:"Порядок слів",
+    rule:"У простому Hauptsatz присудок стоїть на другому місці. У підрядному реченні відокремлений присудок переходить у кінець.",
+    table:[["Тип речення","Структура","Приклад"],["Прямий","Підмет — присудок — ...","Ich fahre heute."],["Інверсія","Обставина — присудок — підмет","Heute fahre ich nach Wien."],["Підрядне","Hauptsatz, ... — присудок","Ich weiß, dass er kommt."]],
+    examples:["Am Morgen trinke ich Kaffee.","Wenn ich Zeit habe, lese ich."]
+  },
+  {
+    title:"Прийменники",
+    rule:"Прийменник керує відмінком. aus/von/zu/bеi/mit/nach використовують з Dativ; für/ohne/gegen/um — з Akkusativ.",
+    table:[["Прийменник","Відмінок","Приклад"],["aus, von, zu, bei, mit, nach","Dativ","Ich komme aus Wien."],["für, ohne, gegen, um","Akkusativ","Ich kaufe einen Kuchen für dich."],["in, an, auf, unter, über, neben, vor, hinter","Dativ для Wo?; Akkusativ для Wohin?","Ich wohne in der Stadt."]],
+    examples:["Wir fahren um 8 Uhr.","Ich gehe zu meiner Schwester."]
+  },
+  {
+    title:"Заперечення",
+    rule:"nicht заперечує дію або групу/весь зміст речення. kein/keine стоїть перед іменником замість неозначеного артикля.",
+    table:[["Форма","Використання","Приклад"],["nicht","дія/означення","Ich trinke nicht."],["kein","чоловічий/середній рід","Ich habe kein Geld."],["keine","жіночий рід і множина","Ich habe keine Schwester."]],
+    examples:["Heute ist das Wetter nicht schön.","Ich habe keinen Bruder."]
+  },
+  {
+    title:"Роздільні дієслова",
+    rule:"У теперішньому часі префікс відокремлюється й стоїть наприкінці речення.",
+    table:[["Дієслово","Префікс","Приклад"],["aufstehen","auf","Ich stehe um 7 Uhr auf."],["einkaufen","ein","Sie kauft am Markt ein."],["anrufen","an","Er ruft seine Mutter an."]],
+    examples:["Wir fahren morgen ab.","Das Geschäft macht um 18 Uhr zu."]
+  },
+  {
+    title:"Присвійні займенники",
+    rule:"Присвійний займенник узгоджується з власником за особою; у реченні змінюється за рід і відмінок іменника.",
+    table:[["Власник","Pronomen","Приклад"],["ich","mein/meine","mein Bruder; meine Schwester"],["du","dein/deine","dein Auto"],["er","sein/seine","sein Haus"],["sie","ihr/ihre","ihr Kind"],["wir","unser/unsere","unsere Familie"]],
+    examples:["Das ist mein Buch.","Peter sucht seinen Schlüssel."]
+  }
+];
+
 const els = {
   startScreen: document.getElementById("startScreen"),
   quizScreen: document.getElementById("quizScreen"),
   resultScreen: document.getElementById("resultScreen"),
+  grammarScreen: document.getElementById("grammarScreen"),
   startButton: document.getElementById("startButton"),
   test1Button: document.getElementById("test1Button"),
   test2Button: document.getElementById("test2Button"),
@@ -170,6 +240,9 @@ const els = {
   finishButton: document.getElementById("finishButton"),
   retryButton: document.getElementById("retryButton"),
   reviewButton: document.getElementById("reviewButton"),
+  grammarButton: document.getElementById("grammarButton"),
+  grammarBackButton: document.getElementById("grammarBackButton"),
+  grammarList: document.getElementById("grammarList"),
   toast: document.getElementById("toast")
 };
 
@@ -177,6 +250,25 @@ function showScreen(screen) {
   document.querySelectorAll(".screen").forEach(el => el.classList.remove("active"));
   screen.classList.add("active");
   window.scrollTo({top:0, behavior:"smooth"});
+}
+
+function renderGrammar() {
+  els.grammarList.innerHTML = a1GrammarSections.map(section => {
+    const table = section.table
+      ? `<div class="grammar-table-wrap"><table class="grammar-table">${section.table.map((row, rowIndex) =>
+          `<tr>${row.map(cell => rowIndex === 0 ? `<th>${cell}</th>` : `<td>${cell}</td>`).join("")}</tr>`
+        ).join("")}</table></div>`
+      : "";
+    const examples = section.examples.map(example => `<li>${example}</li>`).join("");
+    return `
+      <article class="grammar-card">
+        <h2>${section.title}</h2>
+        <p>${section.rule}</p>
+        ${table}
+        <div class="grammar-examples"><strong>Приклади:</strong><ul>${examples}</ul></div>
+      </article>
+    `;
+  }).join("");
 }
 
 function startTest(testNumber = 1) {
@@ -210,6 +302,106 @@ function updateTimer() {
   const sec = secondsLeft % 60;
   els.timer.textContent = `${String(min).padStart(2,"0")}:${String(sec).padStart(2,"0")}`;
   els.timer.style.color = secondsLeft < 300 ? "var(--wrong)" : "";
+}
+
+function getQuestionRule(q) {
+  const text = q.text;
+  const type = q.type || "";
+  const category = q.category || "";
+  const correct = q.options[q.answer];
+  let rule = "";
+  let example1 = "";
+  let example2 = "";
+
+  if (category === "Минулий час" || /Perfekt|Präteritum|Plusquamperfekt|Futur/.test(type)) {
+    if (type.includes("Perfekt")) {
+      rule = "Для Perfekt оберіть допоміжне дієслово haben або sein та дієприкметник II у кінці речення. Sein уживають переважно з дієсловами руху та зміни стану.";
+      example1 = "Ich habe gestern Deutsch gelernt.";
+      example2 = "Ich bin heute früh nach Hause gegangen.";
+    } else if (type.includes("Präteritum") || type.includes("Претеритум")) {
+      rule = "Präteritum — це форма минулого часу, часта в розповіді та письмі. Сильні дієслова змінюють корінь, а sein/ haben мають особливі форми.";
+      example1 = "Gestern war ich müde.";
+      example2 = "Früher lebten wir in Wien.";
+    } else if (type.includes("Plusquamperfekt")) {
+      rule = "Plusquamperfekt показує минулу дію, що відбулася раніше за іншу минулу дію: haben/sein у Präteritum + Partizip II.";
+      example1 = "Nachdem ich gegessen hatte, ging ich spazieren.";
+      example2 = "Der Zug war abgefahren, bevor wir ankamen.";
+    } else {
+      rule = "Futur I утворюється з werden у теперішньому часі та інфінітива в кінці речення.";
+      example1 = "Wir werden morgen nach Berlin fahren.";
+      example2 = "Er wird später anrufen.";
+    }
+  } else if (category === "Lesen") {
+    rule = "Перед вибором знайдіть у тексті ключову особу, час, місце або дію. Відповідь має бути прямо підтверджена текстом, а не лише припущенням.";
+    example1 = "Питання: Wie alt ist Lena? Ключ: „28 Jahre alt“ → 28.";
+    example2 = "Питання: Womit fährt Lena? Ключ: „mit der U-Bahn“ → mit der U-Bahn.";
+  } else if (category === "Переклад") {
+    rule = "Спершу визначте головне значення слова або речення, потім перевірте граматичний рід, час і порядок слів у німецькому варіанті.";
+    example1 = `Правильне значення цього прикладу: ${correct}`;
+    example2 = "Перевіряйте цілий контекст, а не переклад окремого слова.";
+  } else if (category === "Лексика") {
+    rule = "Визначте контекст речення та семантичну різницю між схожими словами. Увагу зверніть на рід іменників, протилежності та характер дії.";
+    example1 = `Правильний варіант у цьому випадку: ${correct}`;
+    example2 = "Альтернатива перевіряється контекстом: слово не має відповідати предмету чи дії.";
+  } else if (/Артиклі|Датив|Акузатив|Родовий/.test(type)) {
+    rule = "Артиклі змінюються за відмінком: Nominativ — хто/що, Akkusativ — прямий додаток, Dativ — непрямий додаток, Genitiv — належність.";
+    example1 = "Ich sehe den Mann. → Akkusativ Maskulinum: den.";
+    example2 = "Das Bild hängt an der Wand. → Dativ: der.";
+  } else if (/Прийменники/.test(type)) {
+    rule = "Прийменник визначає відмінок іменника. Einige прийменники завжди вимагають Akkusativ або Dativ; динаміка/місце потребує іноді Wechselpräposition.";
+    example1 = "Ich komme aus Deutschland. → aus + Dativ.";
+    example2 = "Ich fahre zu meinen Freunden. → zu + Dativ.";
+  } else if (/Пасив/.test(type)) {
+    rule = "У теперішньому часі пасив утворюється з werden + Partizip II. Дієслово werden змінюється за особою.";
+    example1 = "Das Formular wird bearbeitet.";
+    example2 = "Die Briefe werden geschrieben.";
+  } else if (/Підрядне|Відносне/.test(type) || type.includes("Порядок слів") || type.includes("Зворотний")) {
+    rule = "У підрядному реченні відокремлений присудок стоїть у кінці: Hauptsatz, Verb an Position 2; Nebensatz, Verb am Ende.";
+    example1 = "Ich weiß nicht, wann er kommt.";
+    example2 = "Wenn er viel arbeitet, ist er müde.";
+  } else if (/Konjunktiv/.test(type)) {
+    rule = "Для ввічливої поради або нереальної умови вживайте würde + Infinitiv; для якомога ввічливішої німецької рекомендації часто кажуть An Ihrer Stelle würde ich...";
+    example1 = "An Ihrer Stelle würde ich früher losfahren.";
+    example2 = "Ich würde lieber zu Hause bleiben.";
+  } else if (/Інфінітив/.test(type)) {
+    rule = "Після певних дієслів можна вживати zu + Infinitiv. Роздільні дієслова поєднуються всередині слова: anzufangen.";
+    example1 = "Ich habe beschlossen, früher anzufangen.";
+    example2 = "Es ist wichtig, regelmäßig zu üben.";
+  } else if (/Заперечення/.test(type) || type.includes("Непряме")) {
+    rule = "nicht заперечує дію/означення або весь зміст речення; kein/keine стоять перед іменником і відмінюються як неозначений артикль.";
+    example1 = "Ich habe keine Schwester.";
+    example2 = "Heute ist das Wetter nicht schön.";
+  } else if (/Модальні/.test(type)) {
+    rule = "Модальні дієслова змінюють присудок: правильна форма модального дієслова стоїть на другому місці, а повнозначне дієслово — в кінці.";
+    example1 = "Ich muss heute früher gehen.";
+    example2 = "Hier darf man nicht rauchen.";
+  } else if (/Присвійні/.test(type) || /Особові/.test(type)) {
+    rule = "Особові та присвійні займенники змінюються за граматичною роллю й відмінком. Однина/множина визначаються власником.";
+    example1 = "Das ist Peter. Sein Bruder wohnt hier.";
+    example2 = "Das ist Anna. Sie ist Lehrerin.";
+  } else if (/Роздільні/.test(type)) {
+    rule = "У теперішньому часі префікс роздільного дієслова відокремлюється й стоїть у кінці речення.";
+    example1 = "Ich stehe jeden Morgen um 7 Uhr auf.";
+    example2 = "Er ruft seine Mutter an.";
+  } else if (/Порівняльний/.test(type)) {
+    rule = "Вищий ступінь утворюється переважно додаванням -er; для порівняння двох об’єктів уживають als.";
+    example1 = "Dieser Zug ist schneller als der Bus.";
+    example2 = "Heute ist es wärmer als gestern.";
+  } else if (/Передположення/.test(type) || /двоскладові/.test(type)) {
+    rule = "Wechselpräpositionen вимагають Akkusativ при русі до мети і Dativ при місцезнаходженні.";
+    example1 = "Ich stelle den Koffer neben das Bett. → Wohin?";
+    example2 = "Der Koffer steht neben dem Bett. → Wo?";
+  } else if (/Іменник/.test(type) || /Віддієслівний/.test(type)) {
+    rule = "Заумовні іменникові конструкції називають наслідок або мету. Утримуйте дієвідміну: zu fahren = інфінітив з прийменником zu.";
+    example1 = "Die Entscheidung, mit dem Zug zu fahren, war richtig.";
+    example2 = "Die Möglichkeit, früher zu kommen, ist wichtig.";
+  } else {
+    rule = "Для цього завдання визначте граматичну роль слова, відмінок і позицію присудка. Потім порівняйте обидва варіанти у повному реченні.";
+    example1 = `Правильний варіант: ${correct}.`;
+    example2 = "Перевірте артикль, відмінок, час і порядок слів.";
+  }
+
+  return {rule, example1, example2};
 }
 
 function renderQuestion() {
@@ -256,6 +448,21 @@ function renderQuestion() {
     });
     els.answerArea.appendChild(button);
   });
+
+  if (answers[currentIndex] !== null || reviewing) {
+    const rule = getQuestionRule(q);
+    const box = document.createElement("aside");
+    box.className = "rule-card";
+    box.innerHTML = `
+      <p class="rule-label">Правило для цього питання</p>
+      <p class="rule-text">${rule.rule}</p>
+      <div class="rule-examples">
+        <div><span>Приклад 1</span><strong>${rule.example1}</strong></div>
+        <div><span>Приклад 2</span><strong>${rule.example2}</strong></div>
+      </div>
+    `;
+    els.answerArea.appendChild(box);
+  }
 
   els.prevButton.disabled = currentIndex === 0;
   els.prevButton.style.opacity = currentIndex === 0 ? ".45" : "1";
@@ -383,6 +590,15 @@ els.reviewButton.addEventListener("click", () => {
   els.finishButton.style.display = "none";
   els.categoryLabel.textContent = "Перегляд помилок";
   renderQuestion();
+});
+
+els.grammarButton.addEventListener("click", () => {
+  renderGrammar();
+  showScreen(els.grammarScreen);
+});
+
+els.grammarBackButton.addEventListener("click", () => {
+  showScreen(els.resultScreen);
 });
 
 const savedTheme = localStorage.getItem("theme");
