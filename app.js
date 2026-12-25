@@ -162,6 +162,9 @@ function renderQuestion() {
     if (answers[currentIndex] === index) {
       button.classList.add("selected", index === q.answer ? "correct" : "wrong");
     }
+    if (answers[currentIndex] !== null && index === q.answer) {
+      button.classList.add("correct");
+    }
     if (reviewing) {
       if (index === q.answer) button.classList.add("correct");
     }
