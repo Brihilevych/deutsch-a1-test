@@ -1,6 +1,6 @@
-const readingText = `Lena Müller ist 28 Jahre alt und wohnt in München. Jeden Morgen fährt sie mit der U-Bahn zur Arbeit. Sie arbeitet als Lehrerin in einer Schule. Um 16 Uhr ist sie zu Hause. Danach kauft sie oft Gemüse und Brot im Supermarkt. Am Samstag geht sie manchmal ins Kino. Ihren Freund Paul kennt sie seit einem Jahr. Sie möchten am Sonntag zusammen einen Kuchen backen.`;
+const test1ReadingText = `Lena Müller ist 28 Jahre alt und wohnt in München. Jeden Morgen fährt sie mit der U-Bahn zur Arbeit. Sie arbeitet als Lehrerin in einer Schule. Um 16 Uhr ist sie zu Hause. Danach kauft sie oft Gemüse und Brot im Supermarkt. Am Samstag geht sie manchmal ins Kino. Ihren Freund Paul kennt sie seit einem Jahr. Sie möchten am Sonntag zusammen einen Kuchen backen.`;
 
-const questions = [
+const test1Questions = [
   {category:"Лексика", type:"Множинний вибір", text:"Wählen Sie das passende Wort: Ich brauche einen ___ für meine Zähne.", options:["Kamm","Wecker","Zahnbürste","Löffel"], answer:2},
   {category:"Лексика", type:"Множинний вибір", text:"Was gehört nicht in die Küche?", options:["der Herd","die Waschmaschine","der Kühlschrank","die Mikrowelle"], answer:1},
   {category:"Лексика", type:"Множинний вибір", text:"Das Gegenteil von „laut“ ist:", options:["groß","leise","hell","früh"], answer:1},
@@ -67,18 +67,91 @@ const questions = [
   {category:"Граматика", type:"Порядок слів", text:"Wählen Sie den richtigen Satz:", options:["Gestern ich habe gearbeitet.","Ich gestern habe gearbeitet.","Gestern habe ich gearbeitet.","Ich habe gestern arbeiten."], answer:2}
 ];
 
+const test2ReadingText = `Die Familie Schneider plant eine Reise nach Süddeutschland. Weil Frau Schneider in ihrer Firma viel Überstunden gemacht hat, bekommt sie zehn Tage Urlaub. Herr Schneider möchte zuerst Freiburg besuchen, aber ihre Tochter Lena interessiert sich für Salzburg. Deshalb haben sie beschlossen, Salzburg und München zu kombinieren. Sie fahren mit dem Zug, weil ihnen das entspannter erscheint als das Auto. Vor der Abreise müssen sie noch die Unterkunft bestätigen, eine passende Reisetasche kaufen und den Reiseplan ausdrucken.`;
+
+const test2Questions = [
+  {category:"Лексика", type:"Слова й значення", text:"„die Unterkunft“ bedeutet:", options:["поїздка","житло","бронювання","багаж"], answer:1},
+  {category:"Лексика", type:"Слова й значення", text:"„Überstunden machen“ bedeutet:", options:["працювати позмінно","працювати понад норму","змінити роботу","взяти відпустку"], answer:1},
+  {category:"Лексика", type:"Слова й значення", text:"Welches Wort passt? Ich habe eine ___ für das Hotel erhalten.", options:["Bestätigung","Bewerbung","Entschuldigung","Erfahrung"], answer:0},
+  {category:"Лексика", type:"Слова й значення", text:"„rechtzeitig“ bedeutet:", options:["вчасно","нещодавно","завжди","на довгий час"], answer:0},
+  {category:"Лексика", type:"Слова й значення", text:"„sich entscheiden“ bedeutet:", options:["зустрітися","прийняти рішення","потиснути руку","заперечити"], answer:1},
+  {category:"Лексика", type:"Слова й значення", text:"Die opposite von „entspannt“ ist:", options:["gestresst","zufrieden","ruhig","fröhlich"], answer:0},
+  {category:"Лексика", type:"Слова й значення", text:"„die Umgebung“ bedeutet:", options:["середовище","пункт призначення","власник","відстань"], answer:0},
+  {category:"Лексика", type:"Слова й значення", text:"Welche Tätigkeit passt zu „ausdrucken“?", options:["друкувати документ","завантажувати файл","надсилати лист","закривати вкладку"], answer:0},
+  {category:"Лексика", type:"Слова й значення", text:"„die Verabredung“ bedeutet:", options:["домовленість","канікули","розклад","інструкція"], answer:0},
+  {category:"Лексика", type:"Слова й значення", text:"„allerdings“ bedeutet:", options:["однак","тому","аж ніяк","наприклад"], answer:0},
+  {category:"Лексика", type:"Слова й значення", text:"„die Beschwerde“ bedeutet:", options:["скарга","порада","бронювання","рекомендація"], answer:0},
+  {category:"Лексика", type:"Слова й значення", text:"Welches Wort passt zu „umweltschonend“?", options:["екологічно безпечний","надзвичайно дорогий","дуже швидкий","тимчасовий"], answer:0},
+
+  {category:"Переклад", type:"Німецька → українська", text:"„Ich habe mich verspätet.“", options:["Я спізнився.","Я заблукав.","Я скасував зустріч.","Я прийшов рано."], answer:0},
+  {category:"Переклад", type:"Німецька → українська", text:"„Das Angebot ist zeitlich begrenzt.“", options:["Пропозиція обмежена в часі.","Пропозицію неможливо оплатити.","Розклад змінено.","Термін вже минув."], answer:0},
+  {category:"Переклад", type:"Німецька → українська", text:"„eine Gelegenheit nutzen“", options:["скористатися нагодою","пропустити можливість","обговорити умови","зарезервувати місце"], answer:0},
+  {category:"Переклад", type:"Українська → німецька", text:"Як сказати «Я хотів би скасувати бронювання»?", options:["Ich möchte die Bestellung bezahlen.","Ich möchte die Reservierung stornieren.","Ich möchte die Fahrkarte verlängern.","Ich möchte die Rechnung prüfen."], answer:1},
+  {category:"Переклад", type:"Українська → німецька", text:"«Це залежить від погоди».", options:["Es kommt auf das Wetter an.","Es geht ohne Wetter.","Es hängt am Wetterhaus.","Es liegt vor dem Wetter."], answer:0},
+  {category:"Переклад", type:"Німецька → українська", text:"„Trotz des Regens gingen sie spazieren.“", options:["Через дощ вони залишились вдома.","Попри дощ вони пішли гуляти.","Перед дощем вони повернулися.","Дощ не дозволив їм йти."], answer:1},
+  {category:"Переклад", type:"Українська → німецька", text:"«Мені подобається проводити час на природі».", options:["Ich verbringe gerne Zeit in der Natur.","Ich bin gerne spät nach Hause.","Ich brauche Zeit für die Arbeit.","Ich fahre gerne mit dem Zug."], answer:0},
+  {category:"Переклад", type:"Німецька → українська", text:"„Der Termin wurde verschoben.“", options:["Зустріч перенесли.","Зустріч скасували назавжди.","Зустріч підтвердили.","Зустріч відбулася раніше."], answer:0},
+  {category:"Переклад", type:"Українська → німецька", text:"«На вашому місці я б звернувся до лікаря».", options:["An deiner Stelle würde ich zum Arzt gehen.","Bei dir Stelle muss ich zum Arzt.","Wenn du Arzt bist, gehe ich.","Weil du möchtest, gehe ich zum Arzt."], answer:0},
+  {category:"Переклад", type:"Німецька → українська", text:"„Die Ware ist nicht verfügbar.“", options:["Товарів не вистачає.","Товар пошкоджено.","Товар доставили.","Товар уже оплачено."], answer:0},
+  {category:"Переклад", type:"Українська → німецька", text:"«Я маю на увазі зовсім іншу проблему».", options:["Ich meine ein ganz anderes Problem.","Ich meine keine anderen Probleme.","Ich meine immer dieselbe Frage.","Ich habe einen anderen Weg."], answer:0},
+  {category:"Переклад", type:"Німецька → українська", text:"„Er hat sich gut auf die Prüfung vorbereitet.“", options:["Він гарно готувався до іспиту.","Він провалив іспит.","Він забув про іспит.","Він складав іспит пізно."], answer:0},
+
+  {category:"Минулий час", type:"Perfekt", text:"Wir haben den Ausflug wegen des schlechten Wetters ___.", options:["abgesagt","gesagt ab","absagen","gesagen"], answer:0},
+  {category:"Минулий час", type:"Perfekt", text:"Als Kind ___ ich jeden Sommer bei meinen Großeltern.", options:["habe gewohnt","wohnte","bin gewohnt","wohnt"], answer:1},
+  {category:"Минулий час", type:"Perfekt", text:"Sie ___ gestern Abend die Waschmaschine repariert.", options:["ist","hat","wird","war"], answer:1},
+  {category:"Минулий час", type:"Plusquamperfekt", text:"Bevor wir ankamen, ___ der Zug bereits abgefahren.", options:["ist","hat","war","hatte"], answer:2},
+  {category:"Минулий час", type:"Plusquamperfekt", text:"Nachdem sie alles erledigt ___, gingen sie ins Kino.", options:["hat","haben","hatte","hatten"], answer:2},
+  {category:"Минулий час", type:"Perfekt", text:"Die Bank hat die Überweisung ___.", options:["gestreicht","überweisen","überwiesen","überwies"], answer:2},
+  {category:"Минулий час", type:"Präteritum", text:"Damals ___ ich noch in einem kleinen Dorf.", options:["lebte","lebe","habe gelebt","bin gelebt"], answer:0},
+  {category:"Минулий час", type:"Präteritum", text:"Im Urlaub ___ wir jeden Tag lange spazieren.", options:["haben","waren","gingen","gehen"], answer:2},
+  {category:"Минулий час", type:"Futur I", text:"Nächstes Jahr ___ wir nach Dänemark reisen.", options:["werden","haben","sind","wollen"], answer:0},
+  {category:"Минулий час", type:"Perfekt", text:"Hast du die Nachricht schon ___?", options:["bekommt","bekommen","bekam","bekomme"], answer:1},
+  {category:"Минулий час", type:"Perfekt", text:"Die Kinder ___ im Garten eingeschlafen.", options:["haben","werden","sind","war"], answer:2},
+  {category:"Минулий час", type:"Partizip II", text:"Wählen Sie die richtige Form: empfehlen.", options:["empfohlen","empfahlen","empfielt","empfehlte"], answer:0},
+
+  {category:"Lesen", type:"Текст для читання", text:"Die Familie Schneider plant eine Reise nach Süddeutschland. Wohin möchte Herr Schneider zuerst fahren?", options:["Nach Salzburg","Nach Freiburg","Nach München","Nach Wien"], answer:1, reading:true},
+  {category:"Lesen", type:"Текст для читання", text:"Warum bekommt Frau Schneider zehn Tage Urlaub?", options:["Sie hat viel Überstunden gemacht.","Sie wurde krank.","Sie hat gekündigt.","Sie gewinnt eine Reise."], answer:0, reading:true},
+  {category:"Lesen", type:"Текст для читання", text:"Für welche Stadt interessiert sich Lena?", options:["Freiburg","Berlin","Salzburg","Hamburg"], answer:2, reading:true},
+  {category:"Lesen", type:"Текст для читання", text:"Welche beiden Städte möchten sie kombinieren?", options:["Salzburg und München","Freiburg und Wien","Berlin und Salzburg","München und Hamburg"], answer:0, reading:true},
+  {category:"Lesen", type:"Текст для читання", text:"Warum fahren sie lieber mit dem Zug?", options:["Weil das billiger ist.","Weil ihnen das entspannter erscheint.","Weil sie kein Gepäck haben.","Weil das Auto kaputt ist."], answer:1, reading:true},
+  {category:"Lesen", type:"Текст для читання", text:"Was müssen sie vor der Abreise noch tun?", options:["Den Urlaub verlängern","Die Unterkunft bestätigen","Das Auto verkaufen","Die Schule anrufen"], answer:1, reading:true},
+  {category:"Lesen", type:"Текст для читання", text:"Welche drei Dinge stehen noch auf ihrer Liste?", options:["Unterkunft, Reisetasche, Reiseplan","Fahrrad, Kamera, Schlüssel","Hotel, Flugticket, Pass","Arbeit, Schule, Garten"], answer:0, reading:true},
+  {category:"Lesen", type:"Текст для читання", text:"Wie soll der Reiseplan vorbereitet werden?", options:["Er soll ausgedruckt werden.","Er soll vergessen werden.","Er soll verkauft werden.","Er soll übersetzt werden."], answer:0, reading:true},
+
+  {category:"Граматика", type:"Порядок слів", text:"Wählen Sie den richtigen Satz:", options:["Wenn er viel arbeitet, er müde ist.","Wenn er viel arbeitet, ist er müde.","Er ist müde, wenn arbeitet viel er.","Wenn viel er arbeitet, ist müde er."], answer:1},
+  {category:"Граматика", type:"Підрядне речення", text:"Ich weiß nicht, ___ er heute kommt.", options:["wann","wenn","wer","welcher"], answer:0},
+  {category:"Граматика", type:"Датив", text:"Der Vortrag gehört ___ Professor Müller.", options:["die","dem","den","der"], answer:1},
+  {category:"Граматика", type:"Акузатив", text:"Ich habe ___ neuen Kollegen gefragt.", options:["der","den","dem","des"], answer:1},
+  {category:"Граматика", type:"Родовий відмінок", text:"Das ist die Meinung ___ Lehrerin.", options:["der","die","dem","den"], answer:0},
+  {category:"Граматика", type:"Двоскладові прийменники", text:"Das Paket liegt ___ Tisch.", options:["unter dem","unter den","unter der","unter des"], answer:0},
+  {category:"Граматика", type:"Прийменники з дативом", text:"Wir fahren am Wochenende ___ unseren Freunden.", options:["zu","nach","gegen","für"], answer:0},
+  {category:"Граматика", type:"Konjunktiv II", text:"An Ihrer Stelle ___ ich früher losfahren.", options:["würde","werde","würdest","würden"], answer:0},
+  {category:"Граматика", type:"Пасив", text:"Das Formular ___ morgen bearbeitet.", options:["wird","werden","wurde","war"], answer:0},
+  {category:"Граматика", type:"Прийменникові займенники", text:"Ich warte auf die Antwort. Hast du ___ bekommen?", options:["sie","es","ihn","darauf"], answer:3},
+  {category:"Граматика", type:"Відносне речення", text:"Das Hotel, ___ ich gebucht habe, liegt am Meer.", options:["das","den","dem","dessen"], answer:0},
+  {category:"Граматика", type:"Інфінітив з zu", text:"Er hat beschlossen, früher ___ .", options:["anzufangen","anfangen","anfängt","geanfangen"], answer:0},
+  {category:"Граматика", type:"Порівняльний ступінь", text:"Dieser Zug fährt ___ als der Bus.", options:["schneller","schnellste","am schnell","der schnelle"], answer:0},
+  {category:"Граматика", type:"Передположення с Dat./Akk.", text:"Ich stelle den Koffer ___ Bett.", options:["neben das","neben dem","neben den","neben die"], answer:0},
+  {category:"Граматика", type:"Непряме заперечення", text:"Wir haben ___ genug Zeit für diesen Termin.", options:["nicht","kein","keine","keinen"], answer:0},
+  {category:"Граматика", type:"Віддієслівний іменник", text:"Die Entscheidung, ___ zu fahren, war richtig.", options:["mit dem Zug","dem Zug","zum Zug","durch Zug"], answer:0}
+];
+
+let questions = test1Questions;
 let currentIndex = 0;
 let answers = new Array(questions.length).fill(null);
 let checked = false;
 let secondsLeft = 60 * 60;
 let timerId = null;
 let reviewing = false;
+let activeTest = 1;
 
 const els = {
   startScreen: document.getElementById("startScreen"),
   quizScreen: document.getElementById("quizScreen"),
   resultScreen: document.getElementById("resultScreen"),
   startButton: document.getElementById("startButton"),
+  test1Button: document.getElementById("test1Button"),
+  test2Button: document.getElementById("test2Button"),
   homeButton: document.getElementById("homeButton"),
   themeButton: document.getElementById("themeButton"),
   timer: document.getElementById("timer"),
@@ -106,12 +179,17 @@ function showScreen(screen) {
   window.scrollTo({top:0, behavior:"smooth"});
 }
 
-function startTest() {
+function startTest(testNumber = 1) {
+  activeTest = testNumber;
+  questions = testNumber === 2 ? test2Questions : test1Questions;
   currentIndex = 0;
   answers = new Array(questions.length).fill(null);
   checked = false;
   reviewing = false;
   secondsLeft = 60 * 60;
+  els.categoryLabel.textContent = "Розділ";
+  els.categoryTitle.textContent = testNumber === 2 ? "Тест 2 · A2/A1" : "Тест 1 · A1";
+  document.querySelector(".brand strong").textContent = testNumber === 2 ? "Deutsch A2/A1" : "Deutsch A1";
   showScreen(els.quizScreen);
   renderQuestion();
   startTimer();
@@ -150,7 +228,7 @@ function renderQuestion() {
   if (q.reading) {
     const box = document.createElement("div");
     box.className = "reading-box";
-    box.textContent = readingText;
+    box.textContent = questions === test2Questions ? test2ReadingText : test1ReadingText;
     els.answerArea.appendChild(box);
   }
 
@@ -243,10 +321,15 @@ function finishTest() {
   showScreen(els.resultScreen);
 }
 
-els.startButton.addEventListener("click", startTest);
-els.retryButton.addEventListener("click", startTest);
+els.startButton?.addEventListener("click", () => startTest(1));
+els.test1Button?.addEventListener("click", () => startTest(1));
+els.test2Button?.addEventListener("click", () => startTest(2));
+els.retryButton.addEventListener("click", () => startTest(activeTest));
 els.homeButton.addEventListener("click", () => {
   clearInterval(timerId);
+  document.querySelector(".brand strong").textContent = "Deutsch A1/A2";
+  document.querySelector(".hero .eyebrow").textContent = "A1 — A2";
+  document.querySelector(".hero h1").textContent = "Виберіть тест";
   showScreen(els.startScreen);
 });
 els.themeButton.addEventListener("click", () => {

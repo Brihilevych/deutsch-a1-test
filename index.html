@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#111827">
-  <title>Deutsch A1 — загальний тест</title>
+  <title>Deutsch A1/A2 — загальні тести</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><circle cx=%2232%22 cy=%2232%22 r=%2232%22 fill=%22%23ffcc00%22/><text x=%2232%22 y=%2241%22 text-anchor=%22middle%22 font-size=%2224%22 font-family=%22Arial%22 font-weight=%22700%22 fill=%22%23171a1f%22>DE</text></svg>">
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -27,10 +27,21 @@
     <section id="startScreen" class="screen active">
       <div class="hero">
         <div>
-          <p class="eyebrow">AB NIVEAU A1</p>
-          <h1>Загальний тест з німецької</h1>
-          <p class="hero-copy">Лексика, переклад, минулий час, читання і повна базова граматика у форматі одного екзамена.</p>
-          <button class="primary-button" id="startButton" type="button">Почати тест <span>→</span></button>
+          <p class="eyebrow">A1 — A2</p>
+          <h1>Виберіть тест</h1>
+          <p class="hero-copy">Два різні екзамени по 60 питань: базова перевірка рівня та складніше тестування A1—A2.</p>
+          <div class="test-picker">
+            <button class="test-card" id="test1Button" type="button">
+              <span class="test-number">01</span>
+              <span class="test-info"><strong>Тест 1</strong><small>Німецька A1 · Menschen</small></span>
+              <span class="test-arrow">→</span>
+            </button>
+            <button class="test-card" id="test2Button" type="button">
+              <span class="test-number">02</span>
+              <span class="test-info"><strong>Тест 2</strong><small>A1 — початок A2 · складніше</small></span>
+              <span class="test-arrow">→</span>
+            </button>
+          </div>
         </div>
         <div class="hero-card" aria-hidden="true">
           <span class="flag">DE</span>
